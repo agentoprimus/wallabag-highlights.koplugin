@@ -24,6 +24,7 @@ It adds **Wallabag** to the formats of KOReader's own *Export highlights* plugin
 - Deleting a highlight on the e-reader later does not delete it in Wallabag. If you extend or shorten one after sending it, the next export adds it as a second annotation.
 - It finds the highlighted text in Wallabag's version of the article. If it can't, for example because you edited the text of the highlight, Wallabag still gets the highlight and your note, but doesn't mark the place on its page. The message after the export says how many.
 - Highlights in other books are ignored.
+- Articles downloaded with [wallabag2.koplugin](https://github.com/clach04/wallabag2.koplugin) should work too: it uses the same login file, file names and EPUB export. I compared the code but have not run the two together.
 - KOReader's *all books in history* export takes only one of several articles with exactly the same title. Export those from the open book.
 - It connects only to your Wallabag server.
 
