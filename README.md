@@ -6,6 +6,8 @@ It adds **Wallabag** to the formats of KOReader's own *Export highlights* plugin
 
 ## Install
 
+Needs KOReader 2025.04 or newer; older versions have no way to add an export format. With 2025.04 and 2025.08, a word or phrase that occurs several times in an article is marked at its first occurrence, because those versions don't tell the plugin where the highlight is. From 2025.10 on, the place is exact.
+
 - Download `provider-wallabaghighlights.koplugin.zip` from the [latest release](https://github.com/agentoprimus/wallabag-highlights.koplugin/releases/latest) and unzip it into KOReader's `plugins` folder. Keep the folder's name: KOReader loads plugins that start with `provider` first, and the exporter needs that.
 - Restart KOReader.
 
@@ -30,7 +32,7 @@ It adds **Wallabag** to the formats of KOReader's own *Export highlights* plugin
 
 ## Tested
 
-- With KOReader 2026.07.1 on Linux and Wallabag 2.6.19, not on a real e-reader yet. If you use it on one, [tell me how it went](https://github.com/agentoprimus/wallabag-highlights.koplugin/issues).
+- With KOReader 2025.04, 2025.10, 2026.03 and 2026.07.1 on Linux and Wallabag 2.6.19, not on a real e-reader yet. If you use it on one, [tell me how it went](https://github.com/agentoprimus/wallabag-highlights.koplugin/issues).
 - With 500 random highlights in 10 articles (Wikipedia in three scripts, blogs, an RFC, a book): all 500 were marked at the right place on Wallabag's page.
 
 ## Who made this

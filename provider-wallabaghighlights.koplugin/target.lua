@@ -160,7 +160,7 @@ local function samePlace(row, range)
 end
 
 --- Sends one article's highlights. Returns false if the connection failed.
--- sent: highlight (text and place in the EPUB) -> number of its annotation in Wallabag
+-- sent: highlight (text and place in the EPUB, or the time it was made) -> number of its annotation in Wallabag
 function Target:exportArticle(id, booknotes, sent, count)
     local todo = {}
     for _i, chapter in ipairs(booknotes) do
@@ -169,8 +169,12 @@ function Target:exportArticle(id, booknotes, sent, count)
             if text ~= "" then
                 local xpointer = type(clipping.pn_xp) == "string" and clipping.pn_xp or nil
                 local quote, shortened = cut(clipping.text)
+                -- KOReader before 2025.10 does not tell the place. After an update of KOReader, find what was sent without it.
+                local byTime = text .. "@time " .. tostring(clipping.time or "")
+                local key = xpointer and text .. "@" .. xpointer or byTime
+                if not sent[key] then sent[key] = sent[byTime] end
                 table.insert(todo, {
-                    key = text .. "@" .. (xpointer or ""), quote = quote, shortened = shortened, xpointer = xpointer,
+                    key = key, quote = quote, shortened = shortened, xpointer = xpointer,
                     note = type(clipping.note) == "string" and clipping.note or "",
                 })
             end
