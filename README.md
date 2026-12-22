@@ -4,6 +4,8 @@ Sends the highlights and notes you make in [Wallabag](https://wallabag.org) arti
 
 It adds **Wallabag** to the formats of KOReader's own *Export highlights* plugin, and uses the server and login you already entered in KOReader's own *Wallabag* plugin. Covers the request in [koreader#7143](https://github.com/koreader/koreader/issues/7143).
 
+![The same two highlights in KOReader and, after the export, in Wallabag, one with its note](images/koreader-and-wallabag.png)
+
 ## Install
 
 Needs KOReader 2025.04 or newer; older versions have no way to add an export format. With 2025.04 and 2025.08, a word or phrase that occurs several times in an article is marked at its first occurrence, because those versions don't tell the plugin where the highlight is. From 2025.10 on, the place is exact.
